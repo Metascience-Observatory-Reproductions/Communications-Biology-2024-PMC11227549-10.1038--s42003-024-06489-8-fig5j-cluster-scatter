@@ -87,6 +87,18 @@ Run `python replay.py` (NumPy only), or `octave --no-gui --quiet replay.m`. Both
 
 "Published" is the y of the circle in the article PDF; "generated" is `A + B·z` rounded to 0.001. The full lists are in `compare.csv` and `not_reproduced.csv`.
 
+## Figure overlays
+
+Red ring: a published point the generator reproduces. Black `+`: the generated value, at the point's own x position. Grey ring: an extracted point that is not reproduced (`python make_overlays.py`).
+
+![Figure 5: 90 of 105 points reproduced](overlays/figure_5_overlay.png)
+
+Figure 5 of Ibáñez Alcalá et al. 2024 (CC BY 4.0), with markers added.
+
+![Figure 5, Cluster A close-up: 90 of 105 points reproduced](overlays/figure_5_zoom_cluster_a.png)
+
+Figure 5 of Ibáñez Alcalá et al. 2024 (CC BY 4.0), with markers added (close-up of the run).
+
 ## Supporting observations (`python checks.py`)
 
 1. **Grid.** All 105 y and 105 x values lie on a 0.001 pt grid. The screen's own replay kit (the "Generator details" section below) assumed the float32 digits of these numbers, about 3e-8, were printed, so it counted 0 cells as reproduced and reported misses of thousands of rounding steps. At the real 0.001 pt grid the same stream gives the 90 exact cells above.
@@ -179,6 +191,7 @@ cover the rest of the reproduction.
 | `replay.py` | NumPy replay; writes `compare.csv` and `not_reproduced.csv` |
 | `replay.m`, `zig_randn_from_state.m`, `mt19937_seed5489_state.txt` | the same in MATLAB / GNU Octave |
 | `checks.py`, `readme_tables.py` | the numbered observations; the README tables |
+| `make_overlays.py`, `overlays/` | draws the red rings and black crosses on Fig. 5j (needs PyMuPDF and matplotlib); the PNGs shown under "Figure overlays" |
 | `compare.csv`, `not_reproduced.csv` | published, generated, diff: 90 claimed cells, 12 others |
 | `screen/` | saved `rngdetect screen` output for the CSV |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, and the `compare.csv` they write |
@@ -189,6 +202,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py
 ```
